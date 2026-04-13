@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClawTile Investor Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===========================================
+       CSS CUSTOM PROPERTIES (THEME)
+       =========================================== */
+    :root {
+      --bg-void: #0d1016;
+      --bg-panel: #151b24;
+      --bg-soft: #f2ecdf;
+      --bg-paper: #fbf7ef;
+      --text-ink: #12161f;
+      --text-muted: #627083;
+      --text-light: #eff2f6;
+      --line: rgba(20, 24, 31, 0.12);
+      --line-light: rgba(255, 255, 255, 0.12);
+      --accent: #d6613c;
+      --accent-soft: rgba(214, 97, 60, 0.16);
+      --accent-alt: #7fb59b;
+      --accent-glow: rgba(214, 97, 60, 0.28);
+      --gold: #b98d4a;
+      --shadow: 0 28px 80px rgba(5, 9, 18, 0.18);
+      --font-display: "Noto Serif SC", serif;
+      --font-body: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --duration-normal: 0.6s;
+      --title-size: clamp(1.5rem, 5vw, 4rem);
+      --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+      --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+      --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+      --small-size: clamp(0.65rem, 1vw, 0.875rem);
+      --slide-padding: clamp(1rem, 4vw, 4rem);
+      --content-gap: clamp(0.5rem, 2vw, 2rem);
+      --element-gap: clamp(0.25rem, 1vw, 1rem);
+    }
+
+    /* ===========================================
+       BASE RESET
+       =========================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===========================================
+       VIEWPORT FITTING: MANDATORY BASE STYLES
+       Include this ENTIRE file in every presentation.
+       These styles ensure slides fit exactly in the viewport.
+       =========================================== */
+
+    /* 1. Lock html/body to viewport */
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    /* 2. Each slide = exact viewport height */
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh; /* Dynamic viewport height for mobile browsers */
+      overflow: hidden; /* CRITICAL: Prevent ANY overflow */
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* 3. Content container with flex for centering */
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-height: 100%;
+      overflow: hidden; /* Double-protection against overflow */
+      padding: var(--slide-padding);
+    }
+
+    /* 4. ALL typography uses clamp() for responsive scaling */
+    :root {
+      /* Titles scale from mobile to desktop */
+      --title-size: clamp(1.5rem, 5vw, 4rem);
+      --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+      --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+
+      /* Body text */
+      --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+      --small-size: clamp(0.65rem, 1vw, 0.875rem);
+
+      /* Spacing scales with viewport */
+      --slide-padding: clamp(1rem, 4vw, 4rem);
+      --content-gap: clamp(0.5rem, 2vw, 2rem);
+      --element-gap: clamp(0.25rem, 1vw, 1rem);
+    }
+
+    /* 5. Cards/containers use viewport-relative max sizes */
+    .card, .container, .content-box {
+      max-width: min(90vw, 1000px);
+      max-height: min(80vh, 700px);
+    }
+
+    /* 6. Lists auto-scale with viewport */
+    .feature-list, .bullet-list {
+      gap: clamp(0.4rem, 1vh, 1rem);
+    }
+
+    .feature-list li, .bullet-list li {
+      font-size: var(--body-size);
+      line-height: 1.4;
+    }
+
+    /* 7. Grids adapt to available space */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: clamp(0.5rem, 1.5vw, 1rem);
+    }
+
+    /* 8. Images constrained to viewport */
+    img, .image-container {
+      max-width: 100%;
+      max-height: min(50vh, 400px);
+      object-fit: contain;
+    }
+
+    /* ===========================================
+       RESPONSIVE BREAKPOINTS
+       Aggressive scaling for smaller viewports
+       =========================================== */
+
+    /* Short viewports (< 700px height) */
+    @media (max-height: 700px) {
+      :root {
+        --slide-padding: clamp(0.75rem, 3vw, 2rem);
+        --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+        --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size: clamp(1rem, 3vw, 1.75rem);
+      }
+    }
+
+    /* Very short viewports (< 600px height) */
+    @media (max-height: 600px) {
+      :root {
+        --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+        --title-size: clamp(1.1rem, 4vw, 2rem);
+        --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+      }
+
+      /* Hide non-essential elements */
+      .nav-dots, .keyboard-hint, .decorative {
+        display: none;
+      }
+    }
+
+    /* Extremely short (landscape phones, < 500px height) */
+    @media (max-height: 500px) {
+      :root {
+        --slide-padding: clamp(0.4rem, 2vw, 1rem);
+        --title-size: clamp(1rem, 3.5vw, 1.5rem);
+        --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size: clamp(0.65rem, 1vw, 0.85rem);
+      }
+    }
+
+    /* Narrow viewports (< 600px width) */
+    @media (max-width: 600px) {
+      :root {
+        --title-size: clamp(1.25rem, 7vw, 2.5rem);
+      }
+
+      /* Stack grids vertically */
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===========================================
+       REDUCED MOTION
+       Respect user preferences
+       =========================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ===========================================
+       DOCUMENT / DECK LAYOUT
+       =========================================== */
+    body {
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at top left, rgba(127, 181, 155, 0.18), transparent 26%),
+        radial-gradient(circle at top right, rgba(214, 97, 60, 0.18), transparent 30%),
+        var(--bg-void);
+      color: var(--text-light);
+      overflow: hidden;
+    }
+
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s var(--ease-out-expo);
+      background: var(--bg-paper);
+      color: var(--text-ink);
+    }
+
+    .slide.dark {
+      background:
+        radial-gradient(circle at top right, rgba(214, 97, 60, 0.18), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(127, 181, 155, 0.16), transparent 32%),
+        linear-gradient(180deg, #11151d 0%, #0c1017 100%);
+      color: var(--text-light);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .slide.visible .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .slide-shell {
+      width: 100%;
+      max-width: 1240px;
+      height: 100%;
+      margin: 0 auto;
+      padding: clamp(1.3rem, 3vw, 2.7rem) clamp(1.2rem, 4vw, 3.1rem) clamp(1.2rem, 3vw, 2.4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(0.8rem, 1.8vh, 1.2rem);
+    }
+
+    .slide-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: clamp(0.72rem, 0.95vw, 0.88rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .dark .slide-head {
+      color: rgba(239, 242, 246, 0.52);
+    }
+
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(0.8rem, 1.6vh, 1.4rem);
+    }
+
+    .slide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: clamp(0.7rem, 0.92vw, 0.86rem);
+      color: var(--text-muted);
+    }
+
+    .dark .slide-foot {
+      color: rgba(239, 242, 246, 0.56);
+    }
+
+    /* ===========================================
+       TYPOGRAPHY
+       =========================================== */
+    .eyebrow {
+      font-size: clamp(0.72rem, 0.9vw, 0.9rem);
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5.1vw, 5rem);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .headline .soft {
+      opacity: 0.74;
+      font-weight: 700;
+    }
+
+    .headline .accent {
+      color: var(--accent);
+    }
+
+    .title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 3rem);
+      line-height: 1.18;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      font-size: clamp(0.95rem, 1.35vw, 1.2rem);
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 56rem;
+    }
+
+    .dark .subtitle {
+      color: rgba(239, 242, 246, 0.72);
+    }
+
+    .lede {
+      font-size: clamp(1rem, 1.45vw, 1.35rem);
+      line-height: 1.7;
+      max-width: 54rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.2vw, 3.6rem);
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    /* ===========================================
+       ANIMATIONS
+       =========================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(10px);
+      transition:
+        opacity var(--duration-normal) var(--ease-out-expo),
+        transform var(--duration-normal) var(--ease-out-expo),
+        filter var(--duration-normal) var(--ease-out-expo);
+    }
+
+    .reveal:nth-child(1) { transition-delay: 0.08s; }
+    .reveal:nth-child(2) { transition-delay: 0.16s; }
+    .reveal:nth-child(3) { transition-delay: 0.24s; }
+    .reveal:nth-child(4) { transition-delay: 0.32s; }
+    .reveal:nth-child(5) { transition-delay: 0.4s; }
+
+    /* ===========================================
+       SHARED COMPONENTS
+       =========================================== */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-light);
+      font-size: clamp(0.72rem, 0.9vw, 0.88rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .light-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.48rem 0.82rem;
+      border-radius: 999px;
+      border: 1px solid rgba(18, 22, 31, 0.1);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--text-ink);
+      font-size: clamp(0.72rem, 0.9vw, 0.86rem);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(1rem, 2vw, 1.6rem);
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(0.8rem, 1.4vw, 1.2rem);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.75rem, 1.2vw, 1rem);
+    }
+
+    .card {
+      width: 100%;
+      border-radius: clamp(1rem, 1.4vw, 1.3rem);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow);
+      padding: clamp(1rem, 1.8vw, 1.45rem);
+      overflow: hidden;
+    }
+
+    .dark .card {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--line-light);
+      box-shadow: none;
+    }
+
+    .card h3 {
+      font-size: clamp(1rem, 1.35vw, 1.24rem);
+      line-height: 1.4;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p,
+    .card li {
+      font-size: clamp(0.82rem, 1.05vw, 0.98rem);
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .dark .card p,
+    .dark .card li {
+      color: rgba(239, 242, 246, 0.72);
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 900;
+      display: inline-block;
+      width: 1rem;
+    }
+
+    .note {
+      font-size: clamp(0.74rem, 0.9vw, 0.88rem);
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .dark .note {
+      color: rgba(239, 242, 246, 0.58);
+    }
+
+    /* ===========================================
+       NAVIGATION UI
+       =========================================== */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-alt));
+      box-shadow: 0 0 18px var(--accent-glow);
+      transition: width 0.35s ease;
+    }
+
+    .nav-dots {
+      position: fixed;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: grid;
+      gap: 0.55rem;
+      z-index: 90;
+    }
+
+    .nav-dot {
+      width: 0.72rem;
+      height: 0.72rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-dot.active {
+      background: var(--accent);
+      border-color: transparent;
+      transform: scale(1.2);
+    }
+
+    .arrow-controls {
+      position: fixed;
+      left: 1rem;
+      bottom: 1rem;
+      display: flex;
+      gap: 0.55rem;
+      z-index: 90;
+    }
+
+    .arrow-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 18, 24, 0.78);
+      color: var(--text-light);
+      border-radius: 999px;
+      width: 2.7rem;
+      height: 2.7rem;
+      font-size: 1rem;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+    }
+
+    /* ===========================================
+       COVER SLIDE
+       =========================================== */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(1rem, 2vw, 2rem);
+      align-items: center;
+      min-height: 0;
+    }
+
+    .cover-copy {
+      display: grid;
+      gap: clamp(0.8rem, 1.4vh, 1.1rem);
+      max-width: 42rem;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    .cover-visual {
+      position: relative;
+      min-height: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .halo {
+      position: absolute;
+      width: min(30vw, 360px);
+      height: min(30vw, 360px);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, rgba(214, 97, 60, 0.34), rgba(214, 97, 60, 0) 65%);
+      filter: blur(10px);
+    }
+
+    .device-card {
+      position: relative;
+      width: min(32vw, 370px);
+      aspect-ratio: 0.78;
+      padding: clamp(1rem, 1.8vw, 1.3rem);
+      border-radius: 2rem;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .device-card img {
+      max-height: min(58vh, 520px);
+      filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.45));
+    }
+
+    .device-badge {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 1rem;
+      background: rgba(10, 13, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: clamp(0.72rem, 0.88vw, 0.84rem);
+    }
+
+    /* ===========================================
+       PROBLEM / MARKET / PRODUCT SLIDES
+       =========================================== */
+    .hero-statement {
+      display: grid;
+      gap: 1rem;
+      max-width: 65rem;
+    }
+
+    .statement-box {
+      border-left: 4px solid var(--accent);
+      padding-left: 1rem;
+      font-size: clamp(1.15rem, 1.8vw, 1.7rem);
+      line-height: 1.65;
+      max-width: 56rem;
+    }
+
+    .market-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      border-radius: 1rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .flow-stack {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .flow-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.8rem;
+      align-items: start;
+    }
+
+    .flow-num {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .mini-caption {
+      font-size: clamp(0.75rem, 0.9vw, 0.85rem);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .product-visual {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      align-items: center;
+      gap: 1rem;
+      min-height: 0;
+    }
+
+    .product-hero {
+      width: auto;
+      max-width: 100%;
+      max-height: min(68vh, 560px);
+      object-fit: contain;
+    }
+
+    .screen-chip {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      max-width: min(20vw, 180px);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(18, 22, 31, 0.08);
+      padding: 0.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .screen-chip img {
+      max-height: min(18vh, 120px);
+    }
+
+    /* ===========================================
+       VALIDATION SLIDES
+       =========================================== */
+    .proof-layout {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: clamp(1rem, 2vw, 1.5rem);
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .collage {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-rows: repeat(2, 1fr);
+      gap: 0.7rem;
+      min-height: 0;
+    }
+
+    .collage .card {
+      padding: 0.55rem;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .collage .main-shot {
+      grid-row: 1 / span 2;
+    }
+
+    .collage img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+      border-radius: 0.85rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .metric-card {
+      border-radius: 1.2rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.84);
+      padding: 1rem;
+      display: grid;
+      gap: 0.45rem;
+      color: var(--text-ink);
+    }
+
+    .metric-card .label {
+      font-size: clamp(0.72rem, 0.84vw, 0.82rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .metric-card .desc {
+      font-size: clamp(0.76rem, 0.94vw, 0.86rem);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .metric-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      align-items: end;
+    }
+
+    .metric-split-item {
+      display: grid;
+      gap: 0.1rem;
+    }
+
+    .metric-split-item strong {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.4vw, 2.5rem);
+      line-height: 1;
+      font-weight: 900;
+      color: var(--text-ink);
+    }
+
+    .metric-split-item span {
+      font-size: clamp(0.72rem, 0.86vw, 0.82rem);
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .insight-banner {
+      border-radius: 1.2rem;
+      padding: 1rem 1.1rem;
+      background: linear-gradient(135deg, rgba(214, 97, 60, 0.12), rgba(127, 181, 155, 0.12));
+      border: 1px solid rgba(214, 97, 60, 0.12);
+      line-height: 1.65;
+      font-size: clamp(0.9rem, 1.18vw, 1.04rem);
+    }
+
+    .chart-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(1rem, 2vw, 1.6rem);
+      align-items: center;
+      min-height: 0;
+    }
+
+    .donut-wrap {
+      display: grid;
+      justify-items: center;
+      gap: 0.9rem;
+    }
+
+    .donut {
+      width: min(30vw, 300px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(
+        #d6613c 0 33.3%,
+        #7fb59b 33.3% 50%,
+        #4c88c7 50% 66.7%,
+        #b98d4a 66.7% 83.4%,
+        #8f6fd6 83.4% 100%
+      );
+      position: relative;
+      box-shadow: 0 26px 60px rgba(15, 22, 34, 0.2);
+    }
+
+    .donut::after {
+      content: "18 条\A可见主评论";
+      white-space: pre-line;
+      position: absolute;
+      inset: 18%;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.35vw, 1.2rem);
+      line-height: 1.45;
+      color: var(--text-ink);
+      box-shadow: inset 0 0 0 1px rgba(18, 22, 31, 0.06);
+    }
+
+    .legend {
+      display: grid;
+      gap: 0.55rem;
+      width: 100%;
+      max-width: 18rem;
+    }
+
+    .legend-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.65rem;
+      align-items: center;
+      font-size: clamp(0.78rem, 0.94vw, 0.9rem);
+      color: var(--text-muted);
+    }
+
+    .legend-swatch {
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+    }
+
+    .bars {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .bar-card {
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 0.6rem;
+      color: var(--text-ink);
+    }
+
+    .bar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .bar-track {
+      height: 0.56rem;
+      border-radius: 999px;
+      background: rgba(18, 22, 31, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+    }
+
+    .subtheme-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .subtheme {
+      padding: 0.38rem 0.58rem;
+      border-radius: 999px;
+      background: rgba(18, 22, 31, 0.05);
+      font-size: clamp(0.7rem, 0.84vw, 0.8rem);
+      color: var(--text-muted);
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .quote-card {
+      border-radius: 1.1rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.84);
+      display: grid;
+      gap: 0.65rem;
+      min-height: 0;
+      color: var(--text-ink);
+    }
+
+    .proof-strip-list {
+      display: grid;
+      gap: 0.7rem;
+      min-height: 0;
+    }
+
+    .proof-strip {
+      padding: 0.25rem 0.4rem;
+      min-height: 0;
+      height: clamp(8.5rem, 18vh, 11rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .proof-strip img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 0.85rem;
+      display: block;
+      background: #fff;
+    }
+
+    .micro-note {
+      font-size: clamp(0.74rem, 0.88vw, 0.84rem);
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .dark .micro-note {
+      color: rgba(239, 242, 246, 0.68);
+    }
+
+    .quote-card blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+      line-height: 1.62;
+    }
+
+    .quote-tag {
+      width: fit-content;
+      font-size: clamp(0.7rem, 0.85vw, 0.8rem);
+      padding: 0.32rem 0.56rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ===========================================
+       POSITIONING / EXECUTION / DISCUSSION
+       =========================================== */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .matrix-card {
+      border-radius: 1.2rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.84);
+      padding: 1rem;
+      display: grid;
+      gap: 0.55rem;
+      color: var(--text-ink);
+    }
+
+    .matrix-card .kicker {
+      font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    .timeline-card {
+      border-radius: 1.1rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.84);
+      padding: 1rem;
+      display: grid;
+      gap: 0.45rem;
+      color: var(--text-ink);
+    }
+
+    .timeline-card .stat-value {
+      font-size: clamp(1.75rem, 2.5vw, 2.9rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+
+    .timeline-card p {
+      font-size: clamp(0.78rem, 0.92vw, 0.9rem);
+      line-height: 1.55;
+    }
+
+    .asset-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .asset-chip {
+      position: relative;
+      min-height: 10.8rem;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .asset-chip img,
+    .asset-chip video {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+      display: block;
+      background: #151922;
+    }
+
+    .asset-chip video {
+      pointer-events: none;
+    }
+
+    .asset-chip::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 44%;
+      background: linear-gradient(180deg, rgba(8, 10, 15, 0) 0%, rgba(8, 10, 15, 0.82) 100%);
+      pointer-events: none;
+    }
+
+    .asset-label {
+      position: absolute;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.65rem;
+      z-index: 1;
+      font-size: clamp(0.76rem, 0.9vw, 0.86rem);
+      line-height: 1.35;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .discussion-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .positioning-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: clamp(1rem, 2vw, 1.35rem);
+      align-items: start;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.7rem;
+      align-items: start;
+      font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+      line-height: 1.65;
+    }
+
+    .check-mark {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* ===========================================
+       RESPONSIVE REFINEMENTS
+       =========================================== */
+    @media (max-width: 980px) {
+      .cover-grid,
+      .grid-2,
+      .proof-layout,
+      .chart-layout,
+      .discussion-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3,
+      .grid-4,
+      .quote-grid,
+      .timeline,
+      .asset-list,
+      .matrix-grid,
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .collage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+      }
+
+      .collage .main-shot {
+        grid-row: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .grid-3,
+      .grid-4,
+      .quote-grid,
+      .timeline,
+      .asset-list,
+      .matrix-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-dots {
+        right: 0.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
+
+  <div class="arrow-controls">
+    <button class="arrow-btn" id="prevBtn" aria-label="Previous slide">←</button>
+    <button class="arrow-btn" id="nextBtn" aria-label="Next slide">→</button>
+  </div>
+
+  <main class="deck" id="deck">
+    <!-- ===========================================
+         Slide 1: Cover
+         =========================================== -->
+    <section class="slide dark active visible" data-title="封面">
+      <div class="slide-shell">
+        <div class="slide-head">
+          <span>ClawTile / Investor Conversation</span>
+          <span>2026-04-13</span>
+        </div>
+        <div class="slide-body cover-grid">
+          <div class="cover-copy">
+            <div class="eyebrow reveal">AI Workflow Input Hardware</div>
+            <h1 class="headline reveal">
+              <span class="soft">ClawTile：</span><br>
+              <span class="accent">给个人 AI 工作流的录音入口。</span>
+            </h1>
+            <p class="lede reveal">
+              我们做的不是又一个录音硬件，而是一个更顺手、更开放、结果能回屏的语音入口。
+            </p>
+            <div class="cover-meta reveal">
+              <span class="pill">30,000+ 曝光（全网，部分）</span>
+              <span class="pill">20+ 预售</span>
+            </div>
+            <p class="note reveal">已量化数据当前只纳入小红书 2 条公开帖子；视频号、群聊和私信数据仍在补录。</p>
+          </div>
+          <div class="cover-visual reveal">
+            <div class="halo decorative"></div>
+            <div class="device-card">
+              <img src="assets/device-front-cutout-01.png" alt="ClawTile 产品正面图">
+              <div class="device-badge">录音入口，纪要回屏</div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>给 AI 工作流一个更顺手的录音入口</span>
+          <span>01 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================================
+         Slide 2: Core Thesis
+         =========================================== -->
+    <section class="slide" data-title="核心定义">
+      <div class="slide-shell">
+        <div class="slide-head">
+          <span>Core Thesis</span>
+          <span>项目定义</span>
+        </div>
+        <div class="slide-body">
+          <div class="hero-statement">
+            <div class="eyebrow reveal">一句话定义</div>
+            <h2 class="title reveal">ClawTile 是一个轻量、开放、能回屏的录音入口。</h2>
+            <div class="statement-box reveal">
+              用户真正想买的通常不是“另一套封闭生态”，而是一个能进入自己 AI 工作流的硬件入口。
+            </div>
+          </div>
+          <div class="grid-3">
+            <article class="card reveal">
+              <h3>不是 App 替身</h3>
+              <p>它解决的不是“能不能录”，而是录完以后，结果是否还能顺手进入自己的 AI、知识库和消息链路。</p>
+            </article>
+            <article class="card reveal">
+              <h3>不是闭环订阅生意</h3>
+              <p>评论区里，用户反复提到 token、会员费、导出麻烦和额度限制，说明他们讨厌被后续使用成本卡脖子。</p>
+            </article>
+            <article class="card reveal">
+              <h3>不是手机配件叙事</h3>
+              <p>它的判断前提是：高频语音输入正在成为个人 AI 的真实入口，而“手机 + App”在动作链路上已经不够顺手。</p>
+            </article>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>这一页只讲项目定义，不展开融资细节</span>
+          <span>02 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================================
+         Slide 3: Problem
+         =========================================== -->
+    <section class="slide" data-title="问题">
+      <div class="slide-shell">
+        <div class="slide-head">
+          <span>Problem</span>
+          <span>用户为什么会痛</span>
+        </div>
+        <div class="slide-body">
+          <div class="eyebrow reveal">真实问题不是“不能录”</div>
+          <h2 class="title reveal">问题出在整条链路：录进去很难，回出来更难。</h2>
+          <div class="grid-3">
+            <article class="card reveal">
+              <h3>封闭生态摩擦</h3>
+              <ul class="bullet-list">
+                <li>必须用自家 App、自家 AI、自家导出逻辑</li>
+                <li>高价值用户已经有自己的模型和知识库</li>
+                <li>真正痛点是“接不进自己工作流”</li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <h3>手机入口不够顺手</h3>
+              <ul class="bullet-list">
+                <li>需要解锁、打开 App、找入口、开始上传</li>
+                <li>录音容易被打断，查找和导出也不自然</li>
+                <li>评论区直接拿“手机是不是已经够了”来挑战</li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <h3>后续成本令人警惕</h3>
+              <ul class="bullet-list">
+                <li>价格、会员、token、额度是用户首批问题</li>
+                <li>即使愿意花钱，也不代表用户接受被锁进一个闭环</li>
+                <li>“去会员化”已经是用户主动表达出来的方向</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>痛点来源：小红书评论区 + 既有用户反馈案例</span>
+          <span>03 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================================
+         Slide 4: Why Now
+         =========================================== -->
+    <section class="slide dark" data-title="为什么是现在">
+      <div class="slide-shell">
+        <div class="slide-head">
+          <span>Why Now</span>
+          <span>市场时点</span>
+        </div>
+        <div class="slide-body">
+          <div class="eyebrow reveal">Why Now</div>
+          <h2 class="title reveal">AI Agent 工作流正在成形，但现实世界的语音入口还没被做好。</h2>
+          <div class="grid-3">
+            <article class="card reveal">
+              <h3>个人 AI 工作流开始形成</h3>
+              <p>用户已经不满足于单点摘要，而是在自己搭建“录音 → 转录 → 结构化 → 分发”的链路。</p>
+            </article>
+            <article class="card reveal">
+              <h3>语音输入是高频现实入口</h3>
+              <p>会议、拜访、临时待办、生活上下文，都天然更适合语音触发，而不是每次重新打开手机。</p>
+            </article>
+            <article class="card reveal">
+              <h3>现有产品中间仍有空位</h3>
+              <p>闭环生态型、纯采集型、AI note 一体型都存在，但“开放、轻入口、可回屏”的位置还没被真正定义清楚。</p>
+            </article>
+          </div>
+          <div class="market-ribbon reveal">这不是录音硬件的小改良，而是 AI 工作流入口的重新定义。</div>
+        </div>
+        <div class="slide-foot">
+          <span>叙事重点：新入口，而不是旧品类微创新</span>
+          <span>04 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================================
+         Slide 5: Product
+         =========================================== -->
+    <section class="slide" data-title="产品是什么">
+      <div class="slide-shell">
+        <div class="slide-head">
+          <span>Product</span>
+          <span>产品定义</span>
+        </div>
+        <div class="slide-body grid-2">
+          <div class="product-visual reveal">
+            <img class="product-hero" src="assets/device-front-cutout-01.png" alt="ClawTile 产品图">
+          </div>
+          <div class="flow-stack">
+            <div class="eyebrow reveal">What It Actually Does</div>
+            <h2 class="title reveal">按一下开始录，结果直接回到屏幕。</h2>
+            <article class="card flow-card reveal">
+              <div class="flow-num">1</div>
+              <div>
+                <h3>会议录音 → AI 整理 → 纪要回屏</h3>
+                <p>最短动作链路不是“打开软件”，而是“按一下硬件，结果回来”。</p>
+              </div>
+            </article>
+            <article class="card flow-card reveal">
+              <div class="flow-num">2</div>
+              <div>
+                <h3>一句话待办 → Agent 处理 → 屏幕显示</h3>
+                <p>用户不是要一个复杂系统，而是要一个顺手入口，进入自己已有的 AI 流程。</p>
+              </div>
+            </article>
+            <article class="card flow-card reveal">
+              <div class="flow-num">3</div>
+              <div>
+                <h3>轻入口 / 低打扰 / 陪伴式信息窗</h3>
+                <p>墨水屏不是为了炫技，而是为了把“结果回看”变成真正低心智负担的动作。</p>
+              </div>
+            </article>
+            <div class="mini-caption reveal">当前标准演示链路已经能稳定跑通，可直接现场展示。</div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>重点不是“功能很多”，而是“录音之后结果会直接回到设备屏幕”</span>
+          <span>05 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================================
+         Slide 6: Validation Overview
+         =========================================== -->
+    <section class="slide" data-title="验证概览">
+      <div class="slide-shell">
+        <div class="slide-head">
+          <span>Validation</span>
+          <span>公开数据概览</span>
+        </div>
+        <div class="slide-body proof-layout">
+          <div class="proof-strip-list reveal">
+            <article class="card proof-strip">
+              <img src="assets/social-proof-board2.png" alt="社交证明截图 1">
+            </article>
+            <article class="card proof-strip">
+              <img src="assets/social-proof-board4.png" alt="社交证明截图 2">
+            </article>
+            <article class="card proof-strip">
+              <img src="assets/social-proof-board5.png" alt="社交证明截图 3">
+            </article>
+          </div>
+          <div style="display:grid; gap:0.85rem;" class="reveal">
+            <div class="eyebrow">User Validation / Public Surface</div>
+            <h2 class="title">30,000+ 曝光，全网追着要下单。</h2>
+            <div class="stats-grid">
+              <div class="metric-card">
+                <div class="label">全网曝光（部分）</div>
+                <div class="stat-value">30,000+</div>
+                <div class="desc">当前已整理到台面的曝光口径</div>
+              </div>
+              <div class="metric-card">
+                <div class="label">公开帖子（部分）</div>
+                <div class="stat-value">2</div>
+                <div class="desc">目前只纳入小红书两条公开帖子</div>
+              </div>
+              <div class="metric-card">
+                <div class="label">公开互动（部分）</div>
+                <div class="metric-split">
+                  <div class="metric-split-item">
+                    <strong>169</strong>
+                    <span>点赞</span>
+                  </div>
+                  <div class="metric-split-item">
+                    <strong>147</strong>
+                    <span>收藏</span>
+                  </div>
+                </div>
+                <div class="desc">另有 71 条公开评论</div>
+              </div>
+              <div class="metric-card">
+                <div class="label">预售进展</div>
+                <div class="stat-value">20+</div>
+                <div class="desc">Demo 样机已出，当前已开始预售</div>
+              </div>
+            </div>
+            <div class="micro-note">注：本页量化数据是部分口径，目前只纳入小红书两条公开帖子；视频号、小红书群聊、私信和其他社群数据尚未并入统计。</div>
+            <div class="note">统计样本当前只包含小红书两条公开帖子。</div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>当前展示的是“部分公开面”，但已经足够说明用户在做真实购买判断</span>
+          <span>06 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================================
+         Slide 7: MECE Chart
+         =========================================== -->
+    <section class="slide" data-title="MECE 统计">
+      <div class="slide-shell">
+        <div class="slide-head">
+          <span>MECE View</span>
+          <span>评论主题统计</span>
+        </div>
+        <div class="slide-body chart-layout">
+          <div class="donut-wrap reveal">
+            <div class="eyebrow">Primary Theme Mix</div>
+            <div class="donut" aria-label="评论主题占比圆环图"></div>
+            <div class="legend">
+              <div class="legend-item"><span class="legend-swatch" style="background:#d6613c;"></span><span>工作流兼容与 AI 接入</span><strong>33.3%</strong></div>
+              <div class="legend-item"><span class="legend-swatch" style="background:#7fb59b;"></span><span>手机是否足够替代</span><strong>16.7%</strong></div>
+              <div class="legend-item"><span class="legend-swatch" style="background:#4c88c7;"></span><span>商业化与购买 readiness</span><strong>16.7%</strong></div>
+              <div class="legend-item"><span class="legend-swatch" style="background:#b98d4a;"></span><span>产品形态与交互偏好</span><strong>16.7%</strong></div>
+              <div class="legend-item"><span class="legend-swatch" style="background:#8f6fd6;"></span><span>替代方案 / DIY / 竞品对照</span><strong>16.7%</strong></div>
+            </div>
+          </div>
+          <div class="bars reveal" id="themeBars"></div>
+        </div>
+        <div class="slide-foot">
+          <span>评论结构同样是部分口径：仅基于小红书两条公开帖子可见外部用户主评论</span>
+          <span>07 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================================
+         Slide 8: Comment Evidence
+         =========================================== -->
+    <section class="slide" data-title="评论证据">
+      <div class="slide-shell">
+        <div class="slide-head">
+          <span>Evidence</span>
+          <span>用户原话</span>
+        </div>
+        <div class="slide-body">
+          <div class="eyebrow reveal">What Investors Should Hear</div>
+          <h2 class="title reveal">评论区不是“夸好看”，而是在替代方案和购买逻辑上做判断。</h2>
+          <div class="quote-grid">
+            <article class="quote-card reveal">
+              <span class="quote-tag">工作流兼容</span>
+              <blockquote>“没有龙虾可以吗？”</blockquote>
+              <p>用户第一反应是在判断它能不能接自己已有系统，而不是先问品牌故事。</p>
+            </article>
+            <article class="quote-card reveal">
+              <span class="quote-tag">手机替代</span>
+              <blockquote>“用手机不是也行”</blockquote>
+              <p>这说明你们必须把“为什么不是手机”讲得更短更硬，这不是阻力，反而是最该正面回答的问题。</p>
+            </article>
+            <article class="quote-card reveal">
+              <span class="quote-tag">购买 readiness</span>
+              <blockquote>“国外能买吗 我们团队非常需要”</blockquote>
+              <p>这不是围观式互动，而是开始进入部署和采购判断。</p>
+            </article>
+            <article class="quote-card reveal">
+              <span class="quote-tag">高价值用户</span>
+              <blockquote>“钉钉A1用户……现在基本实现拜访录音、转录原文、知识库和 AI 纪要串起来”</blockquote>
+              <p>这类评论证明目标用户并不抽象，他们已经在搭自己的 AI 工作流。</p>
+            </article>
+            <article class="quote-card reveal">
+              <span class="quote-tag">价格 / 成本</span>
+              <blockquote>“多少钱” / “token得多贵”</blockquote>
+              <p>价格和后续成本是天然敏感项，说明反会员 / 反 token 绑定是可以被放大的价值点。</p>
+            </article>
+            <article class="quote-card reveal">
+              <span class="quote-tag">形态反馈</span>
+              <blockquote>“这个灰色明显好看很多” / “屏幕不一定要”</blockquote>
+              <p>外观是加分项，但真正需要反复验证的是屏幕在信息回看里的价值密度。</p>
+            </article>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>建议和上一页连着讲，用“热度（部分） → 结构（部分） → 原话”形成证据链</span>
+          <span>08 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================================
+         Slide 9: Positioning & Execution
+         =========================================== -->
+    <section class="slide dark" data-title="定位与执行">
+      <div class="slide-shell">
+        <div class="slide-head">
+          <span>Positioning & Execution</span>
+          <span>为什么是你们</span>
+        </div>
+        <div class="slide-body">
+          <div class="positioning-grid">
+            <div style="display:grid; gap:0.8rem;" class="reveal">
+              <div class="eyebrow">Where It Sits</div>
+              <h2 class="title">ClawTile 站在三个品类之间的空位里。</h2>
+              <p class="note">这里不是按品牌分，而是按用户到底在买什么来分。</p>
+              <div class="matrix-grid">
+                <article class="matrix-card">
+                  <div class="kicker">软件生态型</div>
+                  <h3>飞书 / 钉钉类</h3>
+                  <p>用户买的是协同平台里的录音和纪要能力，本质上是在买软件生态。</p>
+                </article>
+                <article class="matrix-card">
+                  <div class="kicker">纯采集硬件型</div>
+                  <h3>DJI Mic 类</h3>
+                  <p>用户买的是稳定录音采集，本质上是在买硬件，不负责后面的 AI 工作流。</p>
+                </article>
+                <article class="matrix-card">
+                  <div class="kicker">录音 + AI 摘要一体机</div>
+                  <h3>以 Plaud 为代表</h3>
+                  <p>用户买的是一个设备加一套自带转写与摘要服务，强在单机体验，但不够开放。</p>
+                </article>
+                <article class="matrix-card">
+                  <div class="kicker">ClawTile</div>
+                  <h3>开放工作流入口</h3>
+                  <p>用户买的不是某一套封闭服务，而是一个能接进自己 Agent、知识库和消息流的语音入口。</p>
+                </article>
+              </div>
+            </div>
+            <div style="display:grid; gap:0.8rem;" class="reveal">
+              <div class="eyebrow">Execution</div>
+              <h2 class="title">这不是概念，它已经进入验证阶段。</h2>
+              <div class="timeline">
+                <article class="timeline-card">
+                  <div class="kicker">团队节奏</div>
+                  <div class="stat-value">3 人</div>
+                  <p>小团队、快判断、低摩擦。</p>
+                </article>
+                <article class="timeline-card">
+                  <div class="kicker">当前阶段</div>
+                  <div class="stat-value">Demo 样机</div>
+                  <p>可演示，正在预售，不再是概念图。</p>
+                </article>
+                <article class="timeline-card">
+                  <div class="kicker">初步订单</div>
+                  <div class="stat-value">20+</div>
+                  <p>已有首批下单和付费信号。</p>
+                </article>
+                <article class="timeline-card">
+                  <div class="kicker">外部验证</div>
+                  <div class="stat-value">30,000+</div>
+                  <p>全网曝光为部分口径，更多数据仍在整理。</p>
+                </article>
+              </div>
+              <div class="card">
+                <h3>当前已具备的展示素材</h3>
+                <div class="asset-list">
+                  <div class="asset-chip">
+                    <img src="assets/prototype-photo.png" alt="原型实拍图">
+                    <div class="asset-label">原型实拍</div>
+                  </div>
+                  <div class="asset-chip">
+                    <img src="assets/02结果证明-1.jpg" alt="演示场景图">
+                    <div class="asset-label">演示场景</div>
+                  </div>
+                  <div class="asset-chip">
+                    <video autoplay muted loop playsinline preload="metadata">
+                      <source src="assets/product-demo.mp4" type="video/mp4">
+                    </video>
+                    <div class="asset-label">Demo 片段</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>执行证明不是煽情，而是说明这件事已经被干起来了</span>
+          <span>09 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================================
+         Slide 10: Discussion
+         =========================================== -->
+    <section class="slide" data-title="讨论页">
+      <div class="slide-shell">
+        <div class="slide-head">
+          <span>Discussion</span>
+          <span>这次会希望得到什么</span>
+        </div>
+        <div class="slide-body discussion-grid">
+          <div style="display:grid; gap:0.9rem;" class="reveal">
+            <div class="eyebrow">What We Want To Discuss</div>
+            <h2 class="title">今天我们只想确认两件事：这件事值不值得现在做大，适不适合现在融资。</h2>
+            <div class="card">
+              <div class="checklist">
+                <div class="check-item"><span class="check-mark">01</span><span>我们已经验证到：需求成立，样机可演示，已经有人愿意下单。</span></div>
+                <div class="check-item"><span class="check-mark">02</span><span>我们想判断：下一步先补里程碑，还是直接开融资。</span></div>
+                <div class="check-item"><span class="check-mark">03</span><span>如果继续往下走，方创适不适合和我们一起做这轮。</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid; gap:0.9rem;" class="reveal">
+            <div class="card">
+              <h3>我们已经确认的三件事</h3>
+              <ul class="bullet-list">
+                <li>需求不是伪需求，用户已经在拿它和现有方案做替代判断。</li>
+                <li>产品不是概念图，Demo 样机已出，标准链路可演示。</li>
+                <li>市场不是没人要，预售已启动，已有 20+ 单信号。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>我们想请方创判断的三件事</h3>
+              <ul class="bullet-list">
+                <li>现在开融资，还是先补 3-6 个月关键里程碑。</li>
+                <li>这件事在资本市场里更应该被讲成什么。</li>
+                <li>如果继续往下走，方创更适合扮演什么角色。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>先把项目是否成立讲清，再谈融资怎么启动</span>
+          <span>10 / 10</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ===========================================
+       DATA FOR THEME BARS
+       =========================================== */
+    const themeData = [
+      {
+        theme: "工作流兼容与 AI 接入",
+        percent: 33.3,
+        color: "#d6613c",
+        subthemes: ["飞书 / 现有工具偏好", "没有龙虾能否使用", "A1 用户工作流案例"]
+      },
+      {
+        theme: "手机是否足够替代",
+        percent: 16.7,
+        color: "#7fb59b",
+        subthemes: ["手机录音是否已经够用", "卡片硬件必要性", "动作链路是否真的更短"]
+      },
+      {
+        theme: "商业化与购买 readiness",
+        percent: 16.7,
+        color: "#4c88c7",
+        subthemes: ["多少钱", "token / 订阅成本", "海外与团队采购"]
+      },
+      {
+        theme: "产品形态与交互偏好",
+        percent: 16.7,
+        color: "#b98d4a",
+        subthemes: ["设计好不好看", "颜色偏好", "屏幕是否必要"]
+      },
+      {
+        theme: "替代方案 / DIY / 竞品对照",
+        percent: 16.7,
+        color: "#8f6fd6",
+        subthemes: ["已买类似产品", "自己做过类似方案", "正在考虑做同类产品"]
+      }
+    ];
+
+    const bars = document.getElementById("themeBars");
+    themeData.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "bar-card";
+      card.innerHTML = `
+        <div class="bar-head">
+          <strong>${item.theme}</strong>
+          <span>${item.percent.toFixed(1)}%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${item.percent}%; background:${item.color};"></div>
+        </div>
+        <div class="subtheme-list">
+          ${item.subthemes.map((tag) => `<span class="subtheme">${tag}</span>`).join("")}
+        </div>
+      `;
+      bars.appendChild(card);
+    });
+
+    /* ===========================================
+       SLIDE PRESENTATION CONTROLLER
+       =========================================== */
+    class SlidePresentation {
+      constructor() {
+        this.slides = [...document.querySelectorAll(".slide")];
+        this.currentSlide = 0;
+        this.isAnimating = false;
+        this.touchStartX = 0;
+        this.touchEndX = 0;
+        this.progressFill = document.getElementById("progressFill");
+        this.navDots = document.getElementById("navDots");
+        this.prevBtn = document.getElementById("prevBtn");
+        this.nextBtn = document.getElementById("nextBtn");
+
+        this.setupNavDots();
+        this.setupKeyboardNav();
+        this.setupTouchNav();
+        this.setupWheelNav();
+        this.setupButtons();
+        this.showSlide(this.getInitialSlideIndex(), false);
+      }
+
+      getInitialSlideIndex() {
+        const params = new URLSearchParams(window.location.search);
+        const slideParam = params.get("slide") || window.location.hash.replace("#", "");
+        const parsed = Number.parseInt(slideParam, 10);
+        if (!Number.isFinite(parsed)) return 0;
+        return Math.min(Math.max(parsed - 1, 0), this.slides.length - 1);
+      }
+
+      setupNavDots() {
+        this.slides.forEach((slide, index) => {
+          const dot = document.createElement("button");
+          dot.className = "nav-dot";
+          dot.type = "button";
+          dot.setAttribute("aria-label", `Go to slide ${index + 1}: ${slide.dataset.title || ""}`);
+          dot.addEventListener("click", () => this.showSlide(index));
+          this.navDots.appendChild(dot);
+        });
+      }
+
+      setupKeyboardNav() {
+        document.addEventListener("keydown", (event) => {
+          if (["ArrowRight", "PageDown", " "].includes(event.key)) {
+            event.preventDefault();
+            this.next();
+          }
+          if (["ArrowLeft", "PageUp"].includes(event.key)) {
+            event.preventDefault();
+            this.prev();
+          }
+          if (event.key === "Home") {
+            this.showSlide(0);
+          }
+          if (event.key === "End") {
+            this.showSlide(this.slides.length - 1);
+          }
+        });
+      }
+
+      setupTouchNav() {
+        document.addEventListener("touchstart", (event) => {
+          this.touchStartX = event.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener("touchend", (event) => {
+          this.touchEndX = event.changedTouches[0].screenX;
+          const delta = this.touchEndX - this.touchStartX;
+          if (Math.abs(delta) < 48) return;
+          if (delta < 0) this.next();
+          if (delta > 0) this.prev();
+        }, { passive: true });
+      }
+
+      setupWheelNav() {
+        let wheelTimeout = null;
+        window.addEventListener("wheel", (event) => {
+          if (this.isAnimating) return;
+          clearTimeout(wheelTimeout);
+          wheelTimeout = setTimeout(() => {
+            if (event.deltaY > 25) this.next();
+            if (event.deltaY < -25) this.prev();
+          }, 30);
+        }, { passive: true });
+      }
+
+      setupButtons() {
+        this.prevBtn.addEventListener("click", () => this.prev());
+        this.nextBtn.addEventListener("click", () => this.next());
+      }
+
+      showSlide(index, animate = true) {
+        if (index < 0 || index >= this.slides.length || index === this.currentSlide && animate) return;
+        this.isAnimating = true;
+
+        this.slides.forEach((slide, slideIndex) => {
+          slide.classList.remove("active", "visible");
+          if (slideIndex === index) {
+            slide.classList.add("active");
+            requestAnimationFrame(() => slide.classList.add("visible"));
+          }
+        });
+
+        [...this.navDots.children].forEach((dot, dotIndex) => {
+          dot.classList.toggle("active", dotIndex === index);
+        });
+
+        const progress = ((index + 1) / this.slides.length) * 100;
+        this.progressFill.style.width = `${progress}%`;
+        this.currentSlide = index;
+
+        setTimeout(() => {
+          this.isAnimating = false;
+        }, animate ? 550 : 0);
+      }
+
+      next() {
+        this.showSlide(Math.min(this.currentSlide + 1, this.slides.length - 1));
+      }
+
+      prev() {
+        this.showSlide(Math.max(this.currentSlide - 1, 0));
+      }
+    }
+
+    window.deckController = new SlidePresentation();
+  </script>
+</body>
+</html>
